@@ -73,8 +73,10 @@ def clean_url(raw):
 
 def classify(exc):
     text = str(exc).lower()
-    if "not a bot" in text or "sign in to confirm" in text:
+    if "not a bot" in text or "sign in to confirm" in text or "confirm you" in text:
         return "bot_challenge"
+    if "too many requests" in text or "http error 429" in text or "rate limit" in text:
+        return "rate"
     if "login" in text or "logged" in text or "cookies" in text or "authentication" in text:
         return "login_required"
     if "private" in text:
@@ -87,7 +89,14 @@ def classify(exc):
         return "timeout"
     if "larger than max" in text or "max-filesize" in text:
         return "too_big"
-    if "unavailable" in text or "not found" in text or "404" in text:
+    if (
+        "unavailable" in text
+        or "not found" in text
+        or "404" in text
+        or "content isn" in text
+        or "not available in your country" in text
+        or "playback" in text
+    ):
         return "unavailable"
     return "failed"
 
@@ -138,6 +147,7 @@ def api_info():
         with yt_dlp.YoutubeDL({**base_opts(), "skip_download": True}) as ydl:
             info = first_video(ydl.extract_info(url, download=False))
     except Exception as exc:  # noqa: BLE001 - yt-dlp raises many types
+        app.logger.warning("info failed: %s", exc)
         return error_response(classify(exc))
     duration = int(info.get("duration") or 0)
     return jsonify(
@@ -201,6 +211,7 @@ def api_download():
     except JobError as exc:
         return error_response(exc.code)
     except Exception as exc:  # noqa: BLE001
+        app.logger.warning("download failed: %s", exc)
         return error_response(classify(exc))
     finally:
         if not streaming:
