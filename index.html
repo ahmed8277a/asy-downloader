@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0e11">
+<meta name="description" content="A.S.Y DOWNLOADER — نزّل فيديوهاتك من أي موقع.">
+<title>A.S.Y DOWNLOADER</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="asy-app">
+  <header class="asy-top">
+    <div class="asy-logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 19.5h15"/>
+      </svg>
+    </div>
+    <div class="asy-brand-text">
+      <p class="asy-name">A.S.Y DOWNLOADER</p>
+      <p class="asy-tag">نزّل فيديوهاتك من أي موقع، بجودة عالية وعلى طول</p>
+    </div>
+  </header>
+
+  <section class="asy-card">
+    <div class="asy-field-head">
+      <label class="asy-label" for="link">لينك الفيديو</label>
+      <button type="button" class="asy-mini" id="clear" hidden>مسح</button>
+    </div>
+    <input id="link" class="asy-input" type="text" dir="ltr" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://...">
+    <p class="asy-hint">الصق لينك الفيديو من يوتيوب، تيك توك، انستجرام، فيسبوك، إكس، وأغلب المواقع التانية.</p>
+    <button type="button" class="asy-cta" id="cta">هات الفيديو</button>
+    <p class="asy-msg asy-msg-error" id="error" role="alert" hidden></p>
+  </section>
+
+  <section class="asy-card" id="result" hidden>
+    <div class="asy-result-head">
+      <p class="asy-eyebrow">جاهز للتحميل</p>
+      <span class="asy-badge" id="site"></span>
+    </div>
+    <div class="asy-result">
+      <div class="asy-thumb">
+        <img id="thumb" alt="" hidden>
+        <span class="asy-play" id="play"></span>
+      </div>
+      <div class="asy-result-body">
+        <p class="asy-title" id="title"></p>
+        <p class="asy-meta" id="meta"></p>
+      </div>
+    </div>
+    <p class="asy-label asy-label-tight">الجودة</p>
+    <div class="asy-chips asy-chips-quality" role="group" aria-label="الجودة">
+      <button type="button" class="asy-chip" data-mode="720" aria-pressed="true">MP4 720p</button>
+      <button type="button" class="asy-chip" data-mode="360" aria-pressed="false">MP4 360p</button>
+      <button type="button" class="asy-chip" data-mode="audio" aria-pressed="false">صوت M4A</button>
+    </div>
+    <button type="button" class="asy-cta" id="dl">تحميل</button>
+    <p class="asy-note" id="status" role="status"></p>
+  </section>
+
+  <section class="asy-card asy-card-honest">
+    <p class="asy-eyebrow asy-eyebrow-mint">قبل ما تجرب</p>
+    <p class="asy-honest-lead">دي النسخة الشغالة، بس على استضافة مجانية.</p>
+    <ul class="asy-features asy-features-plain">
+      <li><span>يوتيوب بيرفض الطلبات من السيرفر المجاني (بيطلب تحقق إنك مش بوت)، فمعظم فيديوهات يوتيوب هتفشل.</span></li>
+      <li><span>أقصى مدة للفيديو 20 دقيقة، وأقصى جودة 720p.</span></li>
+      <li><span>السيرفر بينام بعد 15 دقيقة من غير استخدام، وأول طلب بعد النوم بياخد حوالي دقيقة.</span></li>
+      <li><span>نزّل اللي من حقك تستخدمه بس، والموقع مش بيحتفظ بأي ملف بعد التحميل.</span></li>
+    </ul>
+  </section>
+
+  <section class="asy-card asy-card-contact">
+    <p class="asy-eyebrow">لو عايز تعديل</p>
+    <a class="asy-wa" href="https://wa.me/201002219787">
+      <span class="asy-wa-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1112 20zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.1-.3.2-.5.1a6.5 6.5 0 01-3.2-2.8c-.1-.2 0-.4.1-.5l.6-.7c.1-.1.1-.3.1-.4l-.7-1.7c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.4.1-.6.3-.6.6-.8 1.4-.7 2.2.2 1.6 1.9 3.9 3.9 4.7 1.4.6 2.1.5 2.8.4.5-.1 1.1-.5 1.3-1 .1-.3.1-.6.1-.7s-.2-.2-.4-.3z"/></svg>
+      </span>
+      <span class="asy-wa-text">كلمني على واتساب <bdi class="asy-num" dir="ltr">01002219787</bdi></span>
+    </a>
+  </section>
+
+  <footer class="asy-bar">
+    <span>A.S.Y DOWNLOADER</span>
+    <span>نسخة شغالة · 11 ديسمبر 2026</span>
+  </footer>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
