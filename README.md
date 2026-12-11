@@ -24,9 +24,36 @@ yt-dlp + ffmpeg doing the actual work. Sized for a Render Free instance
 | Max quality | 720p, single MP4 | merging 1080p streams costs CPU and bandwidth |
 | Max file size | 150 MB | protects the free instance's disk |
 | Rate limit | 8 downloads / 10 min / IP | keeps one visitor from eating the month |
+| Rate limit, preview | 20 previews / 10 min / IP | the preview route hits the network too |
+| Concurrent previews | 2 | the preview route used to be unbounded |
+| Destination check | public addresses only | caller-supplied URLs are never fetched from inside the network |
 | Cookies / logins | none | no account access, no bot-check workarounds |
 
-Environment overrides: `MAX_DURATION_SECONDS`, `MAX_FILESIZE_MB`, `PORT`.
+Environment overrides: `MAX_DURATION_SECONDS`, `MAX_FILESIZE_MB`, `PORT`,
+`INFO_RATE_LIMIT_PER_10_MIN`, `MAX_INFO_CONCURRENCY`.
+
+## Destination check (why it is here)
+
+Both routes take a URL from whoever visits the page and fetch it from inside
+Render's network. Without a check, `?url=http://169.254.169.254/...` or a
+public link that redirects to an internal address turns the app into a way to
+reach hosts it should never touch.
+
+`server.py` now:
+
+- refuses a URL whose host is not a public address, before yt-dlp sees it
+  (`ensure_public_url`); loopback, private, link-local, multicast, CGNAT,
+  reserved and cloud-metadata addresses are all rejected;
+- installs a process-wide `socket.getaddrinfo` guard, so every connection
+  yt-dlp opens is re-checked, including each redirect hop and every CDN
+  request, and a host that re-resolves to a private address is caught;
+- only allows ports 80, 443, 8080 and 8443;
+- answers with HTTP 403 and the message "اللينك ده بيشاور على عنوان داخلي أو محجوز،
+  والموقع مش بيسمح بيه."
+
+Because the guard is installed when `server.py` is imported, run the app under
+gunicorn (as the Dockerfile does), not the Flask dev server: the dev server
+resolves its own bind address through the same guard.
 
 ## What works and what does not (tested, not guessed)
 
