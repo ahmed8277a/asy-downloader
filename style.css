@@ -196,6 +196,9 @@ body { background: #0b0e11; }
     background: #4a5661;
 }
 
+.asy-features-checks li { color: #c6cfd6; font-size: 13px; padding-inline-start: 0; }
+.asy-features-checks li::before { content: none; }
+
 .asy-card-honest { border-color: rgba(53, 224, 161, 0.3); background: #12181d; }
 .asy-honest-lead { font-size: 13.5px; font-weight: 600; line-height: 1.5; }
 
